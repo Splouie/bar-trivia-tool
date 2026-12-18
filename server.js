@@ -58,7 +58,10 @@ function toPlayers() {
     if (r && G.phase === 'open') { m.my = r.ans.get(t.id) || []; m.sub = r.sub.has(t.id); }
     if (r && G.phase === 'idle') {
       const a = r.ans.get(t.id) || [];
-      m.res = { pts: roundScore(r, t.id), items: Array.from({ length: r.n }, (_, q) => ({ a: a[q] || '', m: norm(a[q]) ? (r.marks[q][norm(a[q])] ?? null) : null })) };
+      m.res = { pts: roundScore(r, t.id), max: r.n * r.pts, each: r.pts, items: Array.from({ length: r.n }, (_, q) => {
+        const mk = norm(a[q]) ? (r.marks[q][norm(a[q])] ?? null) : null;
+        return { a: a[q] || '', m: mk, p: mk == null ? 0 : mk * r.pts };
+      }) };
     }
     send(t.ws, m);
   }
