@@ -12,7 +12,7 @@ button{font:inherit;font-weight:700;color:#fff;background:var(--ac);border:0;bor
 .res{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd)}.res span{flex:1;overflow:hidden;text-overflow:ellipsis}
 </style></head><body><div id="app"><p class="c mut">Connecting…</p></div>
 <script>
-const app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=x=>String(+Number(x).toFixed(2)),app=document.getElementById('app'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let ws,S=null,need=false,sig='',vals=[],valsRound=0,timers={},fresh=true;
 const tx=o=>ws&&ws.readyState===1&&ws.send(JSON.stringify(o));
 function connect(){
@@ -45,8 +45,8 @@ function draw(){
     h=`<p class="mut" style="text-align:center">Round ${s.round} · ${esc(s.name)}</p>`+vals.map((v,i)=>`<div class="row"><b>${i+1}.</b><input value="${esc(v)}" maxlength="120" autocomplete="off" autocapitalize="off" oninput="typed(${i},this.value)"></div>`).join('')
      +`<button onclick="submit()">${s.sub?'Submitted ✓ (tap to resubmit)':'Submit answers'}</button><p class="mut" style="text-align:center">${s.sub?'You can still edit until the host closes the round.':'Your answers save as you type.'}</p>`}
   else if(s.phase==='grading')h=`<div class="c"><p class="huge">📝</p><h2>Round ${s.round} closed</h2><p class="mut">The host is grading…</p></div>`;
-  else{h=`<div class="c" style="padding-bottom:10px"><h2>Round ${s.round}: <b>${s.res?s.res.pts:0}</b> pts</h2><p>Total <b>${s.score}</b> · Rank <b>${s.rank}</b> of ${s.of}</p></div>`;
-    if(s.res)h+=s.res.items.map((x,i)=>`<div class="res"><b>${i+1}.</b><span>${esc(x.a)||'<i class="mut">blank</i>'}</span><span style="flex:0">${x.m==null?'—':x.m===1?'✅':x.m===0?'❌':'🟡'}</span></div>`).join('')+'<p class="mut" style="text-align:center">Waiting for the next round…</p>'}
+  else{h=`<div class="c" style="padding-bottom:10px"><h2>Round ${s.round}: <b>${s.res?fmt(s.res.pts):0}</b>${s.res?' of '+fmt(s.res.max):''} pts</h2><p>Total <b>${fmt(s.score)}</b> · Rank <b>${s.rank}</b> of ${s.of}</p></div>`;
+    if(s.res)h+=s.res.items.map((x,i)=>`<div class="res"><b>${i+1}.</b><span>${esc(x.a)||'<i class="mut">blank</i>'}</span><span style="flex:0;white-space:nowrap">${x.m==null?'—':x.m===1?'✅':x.m===0?'❌':'🟡'} <b>${fmt(x.p)}</b>/${fmt(s.res.each)}</span></div>`).join('')+'<p class="mut" style="text-align:center">Waiting for the next round…</p>'}
   app.innerHTML=h;
 }
 connect();

@@ -69,5 +69,6 @@ m.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;c
   else if(d.rest!=null)tx({t:'markrest',q:+d.rest,m:0});
   else if(d.kick){if(confirm('Remove '+d.nm+'?'))tx({t:'kick',id:d.kick})}
   else if(d.reset){if(confirm(d.reset==='2'?'Remove all teams and scores?':'Reset all scores and rounds?'))tx({t:'reset',clearTeams:d.reset==='2'})}});
+setInterval(()=>{if(ws&&ws.readyState===1&&authed)tx({t:'ping'})},60000); // keeps free hosting awake during breaks
 connect();
 </script></body></html>
